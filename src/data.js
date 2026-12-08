@@ -1,6 +1,6 @@
 // Tout le contenu du portfolio est ici : modifie-le librement.
 export const DATA = {
-  nom: "Aggio Kevin",
+  nom: "LANJANALAHATSE Aggio Kevin",
   nomComplet: "Lanjanalahatse Aggio Kevin",
   ville: "Toliara, Madagascar",
   email: "aggiokevin66@gmail.com",
