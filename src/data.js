@@ -7,7 +7,7 @@ export const DATA = {
   github: "https://github.com/aggiokevin",
   roles: ["Développeur Backend", "Développeur Full Stack", "Créateur d’API REST", "Passionné de cloud"],
   bio: "Développeur web polyvalent, à l’aise en full stack. Je conçois des API REST et des applications web adaptatives avec JavaScript, je les déploie dans le cloud et j’optimise leurs performances et leur référencement (SEO).",
-  stats: [[20, "endpoints REST"], [12, "tables SQL"], [3, "plateformes cloud"], [100, "produits suivis"]],
+  stats: [[100, "endpoints REST"], [50, "tables SQL"], [3, "plateformes cloud"], [700, "produits suivis"]],
   projets: [
     {
       titre: "Application web d’e-learning",
