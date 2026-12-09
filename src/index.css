@@ -114,6 +114,22 @@ section>.wrap>h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.02em;margin-b
 .two li span{color:var(--muted)}
 .contact a.big{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,5vw,44px);font-weight:700;text-decoration:none;word-break:break-all;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cform{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px}
+.cform label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+.cform input,.cform textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.cform textarea{resize:vertical;min-height:130px}
+.cform .btn{cursor:pointer;font:inherit;font-weight:600}
+.cform .btn:disabled{opacity:.6;cursor:wait}
+.status-msg{margin:0;font-size:15px;color:var(--muted)}
+.status-msg:empty{display:none}
+.status-msg.okm{color:#2fa66a}
+.status-msg a,.hint a{color:var(--accent);font-weight:600}
+.hint{color:var(--muted);font-size:15px;margin:14px 0 0}
+.btn.wa{background:#25d366;color:#08331a;border-color:#25d366}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:25;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 24px -8px rgba(37,211,102,.7);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
@@ -122,6 +138,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 @media (max-width:720px){
   .hero{padding:48px 0 40px}
   .hero .grid{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
   .photo{width:150px;height:150px;border-radius:24px}
   .photo img{border-radius:20px}
   .photo-wrap{order:-1}
