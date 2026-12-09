@@ -4,6 +4,8 @@ export const DATA = {
   nomComplet: "Lanjanalahatse Aggio Kevin",
   ville: "Toliara, Madagascar",
   email: "aggiokevin66@gmail.com",
+  whatsapp: "261341616507",                 // format international, sans + ni espaces
+  whatsappAffiche: "+261 34 16 165 07",     // texte affiché sur le site
   github: "https://github.com/aggiokevin",
   roles: ["Développeur Backend", "Développeur Full Stack", "Créateur d’API REST", "Passionné de cloud"],
   bio: "Développeur web polyvalent, à l’aise en full stack. Je conçois des API REST et des applications web adaptatives avec JavaScript, je les déploie dans le cloud et j’optimise leurs performances et leur référencement (SEO).",
