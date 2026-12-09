@@ -201,22 +201,76 @@ function Parcours() {
   );
 }
 
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + DATA.email;
+const waLink = t => "https://wa.me/" + DATA.whatsapp + (t ? "?text=" + encodeURIComponent(t) : "");
+
 function Contact() {
   const [copie, setCopie] = useState(false);
+  const [form, setForm] = useState({ nom: "", email: "", message: "" });
+  const [etat, setEtat] = useState("repos"); // repos | envoi | ok | secours
+  const set = k => e => setForm({ ...form, [k]: e.target.value });
+  const texte = () => form.message + "\n\n" + form.nom + (form.email ? " (" + form.email + ")" : "");
+  const mailto = () => "mailto:" + DATA.email + "?subject=" + encodeURIComponent("Message de " + form.nom + " via ton portfolio") + "&body=" + encodeURIComponent(texte());
+
   const copier = () => {
     try {
       navigator.clipboard.writeText(DATA.email).then(() => { setCopie(true); setTimeout(() => setCopie(false), 2000); });
     } catch (e) { /* le lien mailto reste disponible */ }
   };
+
+  const envoyer = async e => {
+    e.preventDefault();
+    setEtat("envoi");
+    try {
+      const r = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.nom, email: form.email, message: form.message,
+          _subject: "Nouveau message depuis ton portfolio", _replyto: form.email, _honey: ""
+        })
+      });
+      if (!r.ok) throw new Error("envoi refusé");
+      setEtat("ok");
+      setForm({ nom: "", email: "", message: "" });
+    } catch (err) {
+      setEtat("secours");
+    }
+  };
+
+  const champ = (id, label, props) => h("div", null,
+    h("label", { htmlFor: "c-" + id }, label),
+    h(props.tag || "input", { id: "c-" + id, value: form[id], onChange: set(id), required: true, ...props.attrs }));
+
   return h("section", { id: "contact", className: "contact" },
     h("div", { className: "wrap" },
       h(Reveal, null,
         h("h2", null, "Contact"),
-        h("p", { className: "sub" }, "Une mission, un stage ou un projet à construire ? Écrivez-moi."),
-        h("a", { className: "big", href: "mailto:" + DATA.email }, DATA.email),
-        h("div", { className: "btns", style: { marginTop: 24 } },
-          h("button", { className: "btn", onClick: copier, style: { font: "inherit", cursor: "pointer" } }, copie ? "Adresse copiée ✓" : "Copier l’adresse"),
-          h("a", { className: "btn", href: DATA.github, target: "_blank", rel: "noopener noreferrer" }, "GitHub")))
+        h("p", { className: "sub" }, "Une mission, un stage ou un projet à construire ? Écris-moi directement ici, par WhatsApp ou par e-mail."),
+        h("div", { className: "cgrid" },
+          h("div", null,
+            h("a", { className: "big", href: "mailto:" + DATA.email }, DATA.email),
+            h("div", { className: "btns", style: { marginTop: 20 } },
+              h("button", { className: "btn", onClick: copier, style: { font: "inherit", cursor: "pointer" } }, copie ? "Adresse copiée ✓" : "Copier l’adresse"),
+              h("a", { className: "btn wa", href: waLink(""), target: "_blank", rel: "noopener noreferrer" }, "💬 WhatsApp")),
+            h("p", { className: "hint" }, "WhatsApp : " + DATA.whatsappAffiche),
+            h("p", { className: "hint" }, h("a", { href: DATA.github, target: "_blank", rel: "noopener noreferrer" }, "github.com/aggiokevin"))
+          ),
+          h("form", { className: "cform", onSubmit: envoyer },
+            champ("nom", "Ton nom", { attrs: { type: "text", autoComplete: "name" } }),
+            champ("email", "Ton adresse e-mail", { attrs: { type: "email", autoComplete: "email", placeholder: "nom@exemple.com" } }),
+            champ("message", "Ton message", { tag: "textarea", attrs: { rows: 5 } }),
+            h("button", { className: "btn primary", type: "submit", disabled: etat === "envoi" }, etat === "envoi" ? "Envoi en cours…" : "Envoyer le message"),
+            h("p", { className: "status-msg" + (etat === "ok" ? " okm" : ""), role: "status", "aria-live": "polite" },
+              etat === "ok" && "Message envoyé. Je te réponds à l’adresse indiquée.",
+              etat === "secours" && h(React.Fragment, null,
+                "L’envoi direct n’a pas fonctionné. Envoie ton message par ",
+                h("a", { href: mailto() }, "e-mail"), " ou par ",
+                h("a", { href: waLink(texte()), target: "_blank", rel: "noopener noreferrer" }, "WhatsApp"), ".")
+            )
+          )
+        )
+      )
     )
   );
 }
@@ -248,7 +302,8 @@ export default function App() {
   return h(React.Fragment, null,
     h(Nav, { theme, active, onToggle: () => setTheme(theme === "dark" ? "light" : "dark") }),
     h("main", null, h(Hero), h(Marquee), h(Projets), h(Competences), h(Parcours), h(Contact)),
-    h("footer", null, h("div", { className: "wrap" }, "© 2026 " + DATA.nomComplet + " · " + DATA.ville))
+    h("footer", null, h("div", { className: "wrap" }, "© 2026 " + DATA.nomComplet + " · " + DATA.ville)),
+    h("a", { className: "fab", href: waLink(""), target: "_blank", rel: "noopener noreferrer", "aria-label": "Écrire sur WhatsApp" }, "💬")
   );
 }
 
